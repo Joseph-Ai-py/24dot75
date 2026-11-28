@@ -112,3 +112,11 @@ RAG 시스템은 **정보 검색(Retrieval)과 AI 생성(Generation)을 결합�
   - UI 개발 및 인터페이스 디자인
   - 사용자 경험(UX) 개선을 위한 지속적인 업데이트
   - 챗봇 반응 속도 최적화
+
+## Portfolio and verification status
+
+- **Purpose:** RAG assistant for university information
+- **Stack:** Django, document processing, vector and keyword retrieval
+- **Reproduction / QA:** In an isolated environment install `requirements.txt`, run `python manage.py check` and `python manage.py test`; verify authorized document retrieval and grounded responses with synthetic data. Do not reuse tracked databases without review.
+- **Maintenance / licensing:** [Historical RAG materials](docs/legacy-rag/README.md) are not part of the active application. The historical planning license does not automatically license the whole repository.
+- **Verification status (2026-11-28):** repository structure reviewed; runtime and deployment acceptance are not certified by this documentation update.
