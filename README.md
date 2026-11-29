@@ -114,3 +114,126 @@ RAG 시스템은 **정보 검색(Retrieval)과 AI 생성(Generation)을 결합�
   - UI 개발 및 인터페이스 디자인
   - 사용자 경험(UX) 개선을 위한 지속적인 업데이트
   - 챗봇 반응 속도 최적화
+=======
+# 📌 학생들을 위한 RAG 기반 AI 챗봇
+
+## 🚀 프로젝트 소개
+이 프로젝트는 **대학생들이 필요한 정보를 쉽게 찾을 수 있도록 도와주는 AI 챗봇**입니다. 
+수강신청, 장학금, 학사 일정 같은 학교 정보를 챗봇에게 질문하면, **빠르고 정확한 답변을 제공**해 줍니다. 
+
+### ✅ RAG 시스템이란?
+이 챗봇은 **RAG(Retrieval-Augmented Generation) 시스템**을 적용하여 기존의 AI 챗봇보다 더 정확한 정보를 제공합니다. 
+RAG 시스템은 **정보 검색(Retrieval)과 AI 생성(Generation)을 결합한 기술**로, 
+1) 사용자의 질문과 관련된 문서를 검색한 후 
+2) 검색된 문서를 기반으로 AI가 답변을 생성합니다.
+
+이 방식을 통해, 기존의 AI 모델이 단순히 학습된 데이터로만 답변하는 것이 아니라, 
+**실제 최신 문서 및 학교 자료를 참고하여 보다 신뢰할 수 있는 정보를 제공**할 수 있습니다.
+
+### ✅ 어떤 문제를 해결하나요?
+많은 학생들이 **학교 홈페이지나 공지사항에서 원하는 정보를 찾기 어려워합니다**. 
+이 챗봇은 AI를 이용해 문서를 분석하고, 학생이 쉽게 정보를 찾을 수 있도록 도와줍니다. 
+
+또한, 기존의 검색 방식보다 더 효율적인 **벡터 검색(Vector Search)과 키워드 검색(Keyword Search)**을 결합하여, 
+사용자가 질문한 내용을 이해하고, 가장 관련성이 높은 문서를 찾아 제공합니다. 
+
+---
+
+## 📂 프로젝트 구성
+### 🔹 주요 기능
+이 프로젝트는 다음과 같은 핵심 기능을 포함합니다:
+- **문서 프로세스(Document Processing)**: 
+  - 학교 자료를 PDF 및 문서 형식에서 추출하여 데이터베이스에 저장 
+  - OCR을 활용하여 스캔된 문서에서도 정보를 인식 가능
+- **DB 프로세스(Database Processing)**:
+  - 문서를 효율적으로 검색하기 위한 데이터베이스 구축 및 관리
+  - ChromaDB를 사용한 벡터 검색 및 SQLite를 이용한 키워드 검색 기능 제공
+- **LLM 프로세스(Language Model Processing)**:
+  - GPT 기반 AI를 활용하여 질문을 처리하고 적절한 답변을 제공
+  - 검색된 문서 내용을 요약하여 사용자에게 전달
+- **유저 검색 제한 및 어드민 시스템(User Access Control)**:
+  - 일반 사용자와 관리자(administrator) 역할을 구분하여 권한 제어
+  - 관리자 계정은 문서를 추가/수정/삭제할 수 있음
+- **UI 구성(User Interface Development)**:
+  - 사용자 친화적인 인터페이스 개발
+  - 간단한 입력 창을 통해 질문을 하면 결과를 바로 확인 가능
+
+### 🔹 기타 작업
+이 프로젝트에서는 개발 외에도 다양한 부가 작업이 필요했습니다:
+- **경진대회 찾기 및 참가서 작성**
+- **회계 관리 및 프로젝트 예산 운영**
+- **문서 작성 및 프로젝트 보고서 정리**
+- **팀원 간 코드 리뷰 및 피드백 반영**
+
+---
+
+## 📂 폴더 및 파일 구조
+```
+24dot75/
+│── access/                  # 사용자 인증 및 접근 제어 기능
+│   ├── access_control.py     # 사용자 로그인 및 접근 권한 관리
+│   ├── admin_features.py     # 관리자 기능 (사용자 승인, 차단, 권한 변경)
+│   ├── sign_in.py            # 사용자 로그인 및 회원가입 처리
+│   ├── user_features.py      # 일반 사용자 기능 (챗봇 사용, 문서 검색)
+│   ├── __pycache__/          # 파이썬 캐시 파일 저장소 (자동 생성)
+│
+│── data/                     # 데이터베이스 관련 파일
+│   ├── chat_history.db       # 사용자 대화 내역 저장 (SQLITE DB)
+│   ├── UserDB_Create.py      # 데이터베이스 초기화 및 테이블 생성
+│   ├── users.db              # 사용자 계정 정보 저장 (SQLITE DB)
+│
+│── pdf_processed/            # 문서 분석 및 검색 시스템
+│   ├── database_process.py   # 문서 데이터 벡터화 및 DB 저장
+│   ├── llm_process.py        # LLM을 활용한 문서 요약 및 질의 응답 처리
+│   ├── processed_documents.py # 문서 전처리 및 메타데이터 추출
+│   ├── requirements.txt      # PDF 및 LLM 관련 의존성 패키지 목록
+│   ├── test.ipynb            # 문서 검색 및 분석 테스트
+│   ├── __pycache__/          # Python 캐시 파일 저장소
+│   ├── data/                 # PDF 데이터 저장소
+│   ├── chroma_langchain_db/  # ChromaDB 벡터 검색 데이터 저장소
+│   │   ├── chroma.sqlite3    # 문서 임베딩 데이터를 저장하는 벡터 DB
+│
+│── .gitignore                # Git에 추가되지 않을 파일 목록
+│── README.md                 # 프로젝트 개요 및 실행 방법 문서
+│── requirements.txt          # 프로젝트 전반에 필요한 패키지 목록
+
+
+```
+
+---
+
+## 🛠️ 사용된 기술
+- **Python** (프로그래밍 언어)
+- **ChromaDB** (벡터 기반 문서 검색)
+- **GPT 기반 AI** (자연어 이해 및 응답 생성)
+- **SQLite** (경량 데이터베이스 관리)
+- **LangChain** (AI 모델 연결 및 검색 최적화)
+- **OCR (Tesseract OCR)** (이미지 기반 문서 텍스트 추출)
+- **RAG(Retrieval-Augmented Generation)** (정보 검색과 AI 생성 결합)
+
+---
+
+## 👥 프로젝트 팀
+이 프로젝트는 대학생들이 직접 개발했으며, 학생들이 필요한 정보를 쉽게 얻을 수 있도록 하는 것이 목표입니다.
+
+### 🔹 팀원 및 역할
+- **요셉** (팀장)
+  - 데이터베이스 프로세스 개발 및 유지보수
+  - LLM 프로세스 설계 및 최적화
+  - 문서 프로세스 설계 및 데이터 정리
+- **이연승** (동아리장)
+  - 로그인 및 사용자 관리 시스템 개발
+  - 유저 및 관리자 기능 분리 및 설계
+  - 권한 기반 접근 제어 구현
+- **여명구**
+  - UI 개발 및 인터페이스 디자인
+  - 사용자 경험(UX) 개선을 위한 지속적인 업데이트
+  - 챗봇 반응 속도 최적화
+
+## Portfolio and verification status
+
+- **Purpose:** RAG assistant for university information
+- **Stack:** Django, document processing, vector and keyword retrieval
+- **Reproduction / QA:** In an isolated environment install `requirements.txt`, run `python manage.py check` and `python manage.py test`; verify authorized document retrieval and grounded responses with synthetic data. Do not reuse tracked databases without review.
+- **Maintenance / licensing:** [Historical RAG materials](docs/legacy-rag/README.md) are not part of the active application. The historical planning license does not automatically license the whole repository.
+- **Verification status (2026-11-28):** repository structure reviewed; runtime and deployment acceptance are not certified by this documentation update.
